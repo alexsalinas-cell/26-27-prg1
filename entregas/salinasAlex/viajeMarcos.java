@@ -1,79 +1,78 @@
-
 import java.util.Scanner;
 
 public class viajeMarcos {
 
     public static void main(String[] args) {
 
-        Scanner input = new Scanner(System.in);
+        Scanner teclado = new Scanner(System.in);
 
-        final double MOTHER_INITIAL_DISTANCE = 350;
-        final double MOTHER_ADVANCE = 80;
+        final double DISTANCIA_INICIAL_MADRE = 350;
+        final double AVANCE_MADRE = 80;
 
-        final double HARD_RAIN_PROBABILITY = 0.1;
-        final double SOFT_RAIN_PROBABILITY = 0.4;
-        final double MONKEY_ESCAPES_PROBABILITY = 0.15;
-        final double MONKEY_GET_TIRED_PROBABILITY = 0.25;
+        final double PROBABILIDAD_LLUVIA_FUERTE = 0.1;
+        final double PROBABILIDAD_LLUVIA_SUAVE = 0.4;
+        final double PROBABILIDAD_MONO_ESCAPA = 0.15;
+        final double PROBABILIDAD_MONO_SE_CANSA = 0.25;
 
-        double remainingDistance = MOTHER_INITIAL_DISTANCE;
-        int days = 0;
+        double distanciaRestante = DISTANCIA_INICIAL_MADRE;
+        int dias = 0;
 
-        boolean isTraveling = remainingDistance > 0;
+        boolean estaViajando = distanciaRestante > 0;
 
-        while (isTraveling) {
+        while (estaViajando) {
 
-            days++;
+            dias++;
 
-            double marcoVelocity = Math.random() * 5 + 10;
-            double marcoTime = Math.random() * 2 + 8;
-            double rainProbability = Math.random();
+            double velocidadMarco = Math.random() * 5 + 10;
+            double tiempoMarco = Math.random() * 2 + 8;
+            double probabilidadLluvia = Math.random();
 
-            double velocityChange = 1;
-            String history = "GOOD DAY";
+            double cambioVelocidad = 1;
+            String historia = "BUEN DÍA";
 
-            if (rainProbability <= HARD_RAIN_PROBABILITY) {
+            if (probabilidadLluvia <= PROBABILIDAD_LLUVIA_FUERTE) {
 
-                velocityChange = 0.25;
-                history = "HARD RAIN!";
+                cambioVelocidad = 0.25;
+                historia = "¡LLUVIA FUERTE!";
 
-            } else if (rainProbability <= SOFT_RAIN_PROBABILITY) {
+            } else if (probabilidadLluvia <= PROBABILIDAD_LLUVIA_SUAVE) {
 
-                velocityChange = 0.75;
-                history = "SOFT RAIN!";
+                cambioVelocidad = 0.75;
+                historia = "¡LLUVIA SUAVE!";
             }
 
-            if (Math.random() <= MONKEY_GET_TIRED_PROBABILITY) {
+            if (Math.random() <= PROBABILIDAD_MONO_SE_CANSA) {
 
-                velocityChange = velocityChange * 0.90;
-                history = history + ". The monkey gets tired";
+                cambioVelocidad = cambioVelocidad * 0.90;
+                historia = historia + ". El mono se cansa";
             }
 
-            double timeChange = 0;
+            double cambioTiempo = 0;
 
-            if (Math.random() <= MONKEY_ESCAPES_PROBABILITY) {
+            if (Math.random() <= PROBABILIDAD_MONO_ESCAPA) {
 
-                timeChange = -2;
-                history = history + ". The monkey escapes.";
+                cambioTiempo = -2;
+                historia = historia + ". El mono se escapa.";
             }
 
-            marcoTime = marcoTime + timeChange;
-            marcoVelocity = marcoVelocity * velocityChange;
+            tiempoMarco = tiempoMarco + cambioTiempo;
+            velocidadMarco = velocidadMarco * cambioVelocidad;
 
-            double marcoDayAdvance = marcoVelocity * marcoTime;
+            double avanceDiarioMarco = velocidadMarco * tiempoMarco;
 
-            remainingDistance = remainingDistance - marcoDayAdvance + MOTHER_ADVANCE;
+            distanciaRestante = distanciaRestante - avanceDiarioMarco + AVANCE_MADRE;
 
-            System.out.println("Day " + days);
-            System.out.println(history);
-            System.out.println("Marco moved forward " + marcoDayAdvance);
-            System.out.println("He is " + remainingDistance + " km. away from his mom.");
+            System.out.println("Día " + dias);
+            System.out.println(historia);
+            System.out.println("Marco avanzó " + avanceDiarioMarco);
+            System.out.println("Está a " + distanciaRestante + " km de su madre.");
             System.out.println("-".repeat(10));
 
-            isTraveling = remainingDistance > 0;
+            estaViajando = distanciaRestante > 0;
         }
 
-        System.out.println("Marco meets up with his mom after " + days + " days!");
+        System.out.println("¡Marco se reencuentra con su madre después de " + dias + " días!");
 
-        input.close();
+        teclado.close();
     }
 }
