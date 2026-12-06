@@ -3,100 +3,100 @@ import java.util.Scanner;
 public class cajaCarrefour {
     public static void main(String[] args) {
 
-        Scanner scanner = new Scanner(System.in);
-        final double OPENING_TIME = 9.0;
-        final double CLOSING_TIME = 21.0;
-        final double MINUTE = 1.0 / 60.0;
-        double currentTime = OPENING_TIME;
-        boolean isOpen = true;
+        Scanner teclado = new Scanner(System.in);
+        final double HORA_APERTURA = 9.0;
+        final double HORA_CIERRE = 21.0;
+        final double MINUTO = 1.0 / 60.0;
+        double horaActual = HORA_APERTURA;
+        boolean estaAbierto = true;
 
-        int line = 0;
-        final double PROBABILITY_ARRIVAL = 0.6;
+        int fila = 0;
+        final double PROBABILIDAD_LLEGADA = 0.6;
 
-        int customerService1 = 0, customerService2 = 0, customerService3 = 0, customerService4 = 0;
-        final int ITEM_MINIMUM = 5;
-        final int ITEM_MAXIMUM = 15;
+        int caja1 = 0, caja2 = 0, caja3 = 0, caja4 = 0;
+        final int MINIMO_ARTICULOS = 5;
+        final int MAXIMO_ARTICULOS = 15;
 
-        boolean isArrived;
+        boolean haLlegado;
 
         do {
 
-            currentTime = currentTime + MINUTE;
-            isOpen = currentTime < CLOSING_TIME;
-            isArrived = false;
+            horaActual = horaActual + MINUTO;
+            estaAbierto = horaActual < HORA_CIERRE;
+            haLlegado = false;
 
-            if (Math.random() < PROBABILITY_ARRIVAL) {
-                line++;
-                isArrived = true;
+            if (Math.random() < PROBABILIDAD_LLEGADA) {
+                fila++;
+                haLlegado = true;
             }
 
-            if (line > 0 && customerService1 <= 0) {
-                line--;
-                customerService1 = (int)(Math.random() * (ITEM_MAXIMUM - ITEM_MINIMUM)) + ITEM_MINIMUM;
+            if (fila > 0 && caja1 <= 0) {
+                fila--;
+                caja1 = (int)(Math.random() * (MAXIMO_ARTICULOS - MINIMO_ARTICULOS)) + MINIMO_ARTICULOS;
             }
 
-            if (line > 0 && customerService2 <= 0) {
-                line--;
-                customerService2 = (int)(Math.random() * (ITEM_MAXIMUM - ITEM_MINIMUM)) + ITEM_MINIMUM;
+            if (fila > 0 && caja2 <= 0) {
+                fila--;
+                caja2 = (int)(Math.random() * (MAXIMO_ARTICULOS - MINIMO_ARTICULOS)) + MINIMO_ARTICULOS;
             }
 
-            if (line > 0 && customerService3 <= 0) {
-                line--;
-                customerService3 = (int)(Math.random() * (ITEM_MAXIMUM - ITEM_MINIMUM)) + ITEM_MINIMUM;
+            if (fila > 0 && caja3 <= 0) {
+                fila--;
+                caja3 = (int)(Math.random() * (MAXIMO_ARTICULOS - MINIMO_ARTICULOS)) + MINIMO_ARTICULOS;
             }
 
-            if (line > 0 && customerService4 <= 0) {
-                line--;
-                customerService4 = (int)(Math.random() * (ITEM_MAXIMUM - ITEM_MINIMUM)) + ITEM_MINIMUM;
+            if (fila > 0 && caja4 <= 0) {
+                fila--;
+                caja4 = (int)(Math.random() * (MAXIMO_ARTICULOS - MINIMO_ARTICULOS)) + MINIMO_ARTICULOS;
             }
 
-            if (customerService1 > 0) {
-                customerService1--;
+            if (caja1 > 0) {
+                caja1--;
             }
 
-            if (customerService2 > 0) {
-                customerService2--;
+            if (caja2 > 0) {
+                caja2--;
             }
 
-            if (customerService3 > 0) {
-                customerService3--;
+            if (caja3 > 0) {
+                caja3--;
             }
 
-            if (customerService4 > 0) {
-                customerService4--;
+            if (caja4 > 0) {
+                caja4--;
             }
 
-            showHeader(currentTime, line, isArrived);
+            mostrarCabecera(horaActual, fila, haLlegado);
 
-            describeCustomerService(customerService1, 1);
-            describeCustomerService(customerService2, 2);
-            describeCustomerService(customerService3, 3);
-            describeCustomerService(customerService4, 4);
+            describirCaja(caja1, 1);
+            describirCaja(caja2, 2);
+            describirCaja(caja3, 3);
+            describirCaja(caja4, 4);
 
-            String userInput = scanner.nextLine();
+            String entradaUsuario = teclado.nextLine();
 
-        } while (isOpen);
+        } while (estaAbierto);
     }
 
-    private static void describeCustomerService(int customerService, int customerServiceNumber) {
-        final String ITEM = "[!]";
-        System.out.println("Caja[" + customerServiceNumber + "] = " + ITEM.repeat(customerService));
+    private static void describirCaja(int caja, int numeroCaja) {
+        final String ARTICULO = "[!]";
+        System.out.println("Caja[" + numeroCaja + "] = " + ARTICULO.repeat(caja));
     }
 
-    private static void showHeader(double currentTime, int line, boolean isArrived) {
-        final int DECIMAL_PLACES = 100;
-        final String CLIENT = "O-";
+    private static void mostrarCabecera(double horaActual, int fila, boolean haLlegado) {
+        final int DECIMALES = 100;
+        final String CLIENTE = "O-";
 
         System.out.println("=".repeat(40));
-        System.out.println("[" + (double) Math.round(currentTime * DECIMAL_PLACES) / DECIMAL_PLACES + "]");
+        System.out.println("[" + (double) Math.round(horaActual * DECIMALES) / DECIMALES + "]");
 
-        if (isArrived) {
+        if (haLlegado) {
             System.out.println("¡Llega una persona!");
         } else {
             System.out.println("No ha llegado nadie");
         }
 
-        System.out.println("FILA: " + CLIENT.repeat(line) + " ");
+        System.out.println("FILA: " + CLIENTE.repeat(fila) + " ");
         System.out.println("     " + "=".repeat(35));
     }
 }
